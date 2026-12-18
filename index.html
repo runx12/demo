@@ -6573,7 +6573,8 @@ function jrSteps(r) {
         approved ? 'The application was approved.' : 'Waiting on a decision. Current status: ' + (st || 'none') + '.');
     var sq = [ob.squad ? 'SQUAD: ' + ob.squad : '', ob.leader ? 'LEADER: ' + ob.leader : ''].filter(Boolean).join(' · ');
     add('squad', 'Onboarding', 'Squad & leader', !!(ob.squad || ob.leader), sq || 'NOT ASSIGNED YET', '');
-    add('email', 'Onboarding', 'Check your email', !!(ob.infoCall || ob.i9 || ob.bgClear), ob.infoCall || ob.i9 || ob.bgClear ? 'EMAILS FOUND' : 'WAITING ON REP', 'After approval the rep checks their email for onboarding instructions.');
+    var offered = ob_offerSent(ob) || !!(ob.i9 || ob.bgClear) || hired;
+    add('email', 'Onboarding', 'Check your email', offered, offered ? 'OFFER SENT' : 'WAITING ON OFFER', 'The offer email goes out when the status changes to Offer Sent. The rep checks their email for onboarding instructions.');
     add('i9', 'Onboarding', 'Complete your I-9', !!ob.i9, ob.i9 ? 'MARKED DONE' : 'NOT DONE YET', 'Employment eligibility form.');
     add('bg', 'Onboarding', 'Background check', !!ob.bgClear, ob.bgClear ? 'BACKGROUND CHECK CLEARED' : 'NOT CLEARED YET', '');
     add('hired', 'Onboarding', 'You’re hired', hired, hired ? 'HIRED' + (ob.startDate ? ' · ' + jrFmtDate(ob.startDate) : '') : 'NOT YET', '');
@@ -13001,7 +13002,7 @@ function ob_sendChatSMS(emp) {
 <div id="ver-stamp" onclick="verStampToggle()" title="Consul version" style="position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:2147483000;font:11px/1.3 'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:.5px;color:#b4b9c2;opacity:.75;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;padding:2px 3px"></div>
 <script>
 // Version stamp: bump CONSUL_VERSION each time a new index.html is delivered.
-var CONSUL_VERSION = 'v2026.12.15-6';
+var CONSUL_VERSION = 'v2026.12.17-1';
 function verStampDetail() {
   var c = (typeof CONSUL_CONFIG !== 'undefined') ? CONSUL_CONFIG : {};
   return CONSUL_VERSION + ' \u00b7 ' + String(c.brand || 'no config') + ' config \u00b7 ' + (c.gateway_url ? 'gateway' : 'direct');
